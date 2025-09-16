@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countries Where Polygamy is Legal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .category-header {
+            background-color: #2c3e50 !important;
+            font-weight: bold;
+        }
+
+        .country-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .country-cell:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Animation classes */
+        .animate-glow {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { 
+                box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #3498db, 0 0 20px #3498db; 
+                color: #3498db;
+            }
+            to { 
+                box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e74c3c, 0 0 40px #e74c3c; 
+                color: #e74c3c;
+            }
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #ccc;
+        }
+
+        .info-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .voice-status {
+            margin-top: 10px;
+            padding: 10px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            th, td {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Countries Where Polygamy is Legally Permitted</h1>
+            <p class="subtitle">Click on any country to see details and hear information</p>
+        </header>
+
+        <div class="table-container">
+            <table id="polygamyTable">
+                <thead>
+                    <tr>
+                        <th>Country</th>
+                        <th>Legal Status & Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Muslim-Majority Countries -->
+                    <tr>
+                        <td colspan="2" class="category-header">Muslim-Majority Countries</td>
+                    </tr>
+                    
+                    <tr data-country="Afghanistan">
+                        <td class="country-cell">Afghanistan</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Algeria">
+                        <td class="country-cell">Algeria</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Bahrain">
+                        <td class="country-cell">Bahrain</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Bangladesh">
+                        <td class="country-cell">Bangladesh</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Brunei">
+                        <td class="country-cell">Brunei</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Cameroon">
+                        <td class="country-cell">Cameroon</td>
+                        <td class="country-cell">Permitted in northern regions</td>
+                    </tr>
+                    
+                    <tr data-country="Chad">
+                        <td class="country-cell">Chad</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Comoros">
+                        <td class="country-cell">Comoros</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Djibouti">
+                        <td class="country-cell">Djibouti</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Egypt">
+                        <td class="country-cell">Egypt</td>
+                        <td class="country-cell">Permitted only for Muslims under Islamic law</td>
+                    </tr>
+                    
+                    <tr data-country="Gambia">
+                        <td class="country-cell">Gambia</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Guinea">
+                        <td class="country-cell">Guinea</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Iran">
+                        <td class="country-cell">Iran</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Iraq">
+                        <td class="country-cell">Iraq</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Jordan">
+                        <td class="country-cell">Jordan</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Kenya">
+                        <td class="country-cell">Kenya</td>
+                        <td class="country-cell">Permitted under customary law in some tribes</td>
+                    </tr>
+                    
+                    <tr data-country="Kuwait">
+                        <td class="country-cell">Kuwait</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Lebanon">
+                        <td class="country-cell">Lebanon</td>
+                        <td class="country-cell">Permitted only for Muslims under Islamic law</td>
+                    </tr>
+                    
+                    <tr data-country="Libya">
+                        <td class="country-cell">Libya</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Malaysia">
+                        <td class="country-cell">Malaysia</td>
+                        <td class="country-cell">Permitted under Islamic family law for Muslims</td>
+                    </tr>
+                    
+                    <tr data-country="Maldives">
+                        <td class="country-cell">Maldives</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Mali">
+                        <td class="country-cell">Mali</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Morocco">
+                        <td class="country-cell">Morocco</td>
+                        <td class="country-cell">Limited permission under Islamic law</td>
+                    </tr>
+                    
+                    <tr data-country="Niger">
+                        <td class="country-cell">Niger</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Nigeria">
+                        <td class="country-cell">Nigeria</td>
+                        <td class="country-cell">Permitted under customary law in some states</td>
+                    </tr>
+                    
+                    <tr data-country="Oman">
+                        <td class="country-cell">Oman</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Pakistan">
+                        <td class="country-cell">Pakistan</td>
+                        <td class="country-cell">Permitted under Islamic law for Muslims</td>
+                    </tr>
+                    
+                    <tr data-country="Qatar">
+                        <td class="country-cell">Qatar</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Saudi Arabia">
+                        <td class="country-cell">Saudi Arabia</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Senegal">
+                        <td class="country-cell">Senegal</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Somalia">
+                        <td class="country-cell">Somalia</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Sudan">
+                        <td class="country-cell">Sudan</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Syria">
+                        <td class="country-cell">Syria</td>
+                        <td class="country-cell">Permitted only for Muslims under Islamic law</td>
+                    </tr>
+                    
+                    <tr data-country="Tanzania">
+                        <td class="country-cell">Tanzania</td>
+                        <td class="country-cell">Permitted under customary law in some tribes</td>
+                    </tr>
+                    
+                    <tr data-country="Togo">
+                        <td class="country-cell">Togo</td>
+                        <td class="country-cell">Permitted in some regions</td>
+                    </tr>
+                    
+                    <tr data-country="Tunisia">
+                        <td class="country-cell">Tunisia</td>
+                        <td class="country-cell">Limited permission requiring court approval</td>
+                    </tr>
+                    
+                    <tr data-country="United Arab Emirates">
+                        <td class="country-cell">United Arab Emirates (UAE)</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <tr data-country="Yemen">
+                        <td class="country-cell">Yemen</td>
+                        <td class="country-cell">Permitted under Sharia law</td>
+                    </tr>
+                    
+                    <!-- Other Countries -->
+                    <tr>
+                        <td colspan="2" class="category-header">Other Countries</td>
+                    </tr>
+                    
+                    <tr data-country="South Africa">
+                        <td class="country-cell">South Africa</td>
+                        <td class="country-cell">Permitted under customary/traditional law</td>
+                    </tr>
+                    
+                    <tr data-country="India">
+                        <td class="country-cell">India</td>
+                        <td class="country-cell">Permitted under Hindu/Muslim personal law for Muslims</td>
+                    </tr>
+                    
+                    <tr data-country="Indonesia">
+                        <td class="country-cell">Indonesia</td>
+                        <td class="country-cell">Permitted under Islamic law in some provinces (limited)</td>
+                    </tr>
+                    
+                    <tr data-country="Singapore">
+                        <td class="country-cell">Singapore</td>
+                        <td class="country-cell">Permitted only under Islamic law for Muslims</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-panel">
+            <h3>Important Notes:</h3>
+            <p>Many countries have limitations on polygamy (e.g., requiring court approval, limiting number of spouses, or requiring equal treatment of all spouses).</p>
+            <p>Polygamy is not permitted in most Christian, Buddhist, and secular countries (e.g., US, UK, Australia, Philippines, Japan, etc.).</p>
+            <p>This list is based on legal frameworks and customary practices, but actual implementation varies by region.</p>
+            
+            <div class="voice-status" id="voiceStatus">
+                Voice synthesis ready. Click on any country to hear information.
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="modalImage" src="" alt="">
+    </div>
+
+    <script>
+        // Country information database
+        const countryInfo = {
+            Afghanistan: {
+                image: "https://picsum.photos/seed/afghanistan/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Afghanistan."
+            },
+            Algeria: {
+                image: "https://picsum.photos/seed/algeria/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Algeria."
+            },
+            Bahrain: {
+                image: "https://picsum.photos/seed/bahrain/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Bahrain."
+            },
+            Bangladesh: {
+                image: "https://picsum.photos/seed/bangladesh/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Bangladesh."
+            },
+            Brunei: {
+                image: "https://picsum.photos/seed/brunei/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Brunei."
+            },
+            Cameroon: {
+                image: "https://picsum.photos/seed/cameroon/600/400.jpg",
+                description: "Polygamy is permitted in northern regions of Cameroon under customary law."
+            },
+            Chad: {
+                image: "https://picsum.photos/seed/chad/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Chad."
+            },
+            Comoros: {
+                image: "https://picsum.photos/seed/comoros/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Comoros."
+            },
+            Djibouti: {
+                image: "https://picsum.photos/seed/djibouti/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Djibouti."
+            },
+            Egypt: {
+                image: "https://picsum.photos/seed/egypt/600/400.jpg",
+                description: "Polygamy is permitted only for Muslims under Islamic law in Egypt."
+            },
+            Gambia: {
+                image: "https://picsum.photos/seed/gambia/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Gambia."
+            },
+            Guinea: {
+                image: "https://picsum.photos/seed/guinea/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Guinea."
+            },
+            Iran: {
+                image: "https://picsum.photos/seed/iran/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Iran."
+            },
+            Iraq: {
+                image: "https://picsum.photos/seed/iraq/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Iraq."
+            },
+            Jordan: {
+                image: "https://picsum.photos/seed/jordan/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Jordan."
+            },
+            Kenya: {
+                image: "https://picsum.photos/seed/kenya/600/400.jpg",
+                description: "Polygamy is permitted under customary law in some Kenyan tribes."
+            },
+            Kuwait: {
+                image: "https://picsum.photos/seed/kuwait/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Kuwait."
+            },
+            Lebanon: {
+                image: "https://picsum.photos/seed/lebanon/600/400.jpg",
+                description: "Polygamy is permitted only for Muslims under Islamic law in Lebanon."
+            },
+            Libya: {
+                image: "https://picsum.photos/seed/libya/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Libya."
+            },
+            Malaysia: {
+                image: "https://picsum.photos/seed/malaysia/600/400.jpg",
+                description: "Polygamy is permitted under Islamic family law for Muslims in Malaysia."
+            },
+            Maldives: {
+                image: "https://picsum.photos/seed/maldives/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Maldives."
+            },
+            Mali: {
+                image: "https://picsum.photos/seed/mali/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Mali."
+            },
+            Morocco: {
+                image: "https://picsum.photos/seed/morocco/600/400.jpg",
+                description: "Polygamy has limited permission under Islamic law in Morocco."
+            },
+            Niger: {
+                image: "https://picsum.photos/seed/niger/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Niger."
+            },
+            Nigeria: {
+                image: "https://picsum.photos/seed/nigeria/600/400.jpg",
+                description: "Polygamy is permitted under customary law in some Nigerian states."
+            },
+            Oman: {
+                image: "https://picsum.photos/seed/oman/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Oman."
+            },
+            Pakistan: {
+                image: "https://picsum.photos/seed/pakistan/600/400.jpg",
+                description: "Polygamy is permitted under Islamic law for Muslims in Pakistan."
+            },
+            Qatar: {
+                image: "https://picsum.photos/seed/qatar/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Qatar."
+            },
+            SaudiArabia: {
+                image: "https://picsum.photos/seed/saudi-arabia/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Saudi Arabia."
+            },
+            Senegal: {
+                image: "https://picsum.photos/seed/senegal/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Senegal."
+            },
+            Somalia: {
+                image: "https://picsum.photos/seed/somalia/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Somalia."
+            },
+            Sudan: {
+                image: "https://picsum.photos/seed/sudan/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Sudan."
+            },
+            Syria: {
+                image: "https://picsum.photos/seed/syria/600/400.jpg",
+                description: "Polygamy is permitted only for Muslims under Islamic law in Syria."
+            },
+            Tanzania: {
+                image: "https://picsum.photos/seed/tanzania/600/400.jpg",
+                description: "Polygamy is permitted under customary law in some Tanzanian tribes."
+            },
+            Togo: {
+                image: "https://picsum.photos/seed/togo/600/400.jpg",
+                description: "Polygamy is permitted in some regions of Togo."
+            },
+            Tunisia: {
+                image: "https://picsum.photos/seed/tunisia/600/400.jpg",
+                description: "Polygamy has limited permission requiring court approval in Tunisia."
+            },
+            UnitedArabEmirates: {
+                image: "https://picsum.photos/seed/united-arab-emirates/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in UAE."
+            },
+            Yemen: {
+                image: "https://picsum.photos/seed/yemen/600/400.jpg",
+                description: "Polygamy is permitted under Sharia law in Yemen."
+            },
+            SouthAfrica: {
+                image: "https://picsum.photos/seed/south-africa/600/400.jpg",
+                description: "Polygamy is permitted under customary/traditional law in South Africa."
+            },
+            India: {
+                image: "https://picsum.photos/seed/india/600/400.jpg",
+                description: "Polygamy is permitted under Hindu/Muslim personal law for Muslims in India."
+            },
+            Indonesia: {
+                image: "https://picsum.photos/seed/indonesia/600/400.jpg",
+                description: "Polygamy is permitted under Islamic law in some Indonesian provinces (limited)."
+            },
+            Singapore: {
+                image: "https://picsum.photos/seed/singapore/600/400.jpg",
+                description: "Polygamy is permitted only under Islamic law for Muslims in Singapore."
+            }
+        };
+
+        // Initialize speech synthesis
+        let synth = window.speechSynthesis;
+
+        // Handle click events
+        document.querySelectorAll('.country-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const countryName = this.textContent.trim();
+                
+                // Remove previous animations
+                document.querySelectorAll('.animate-glow').forEach(el => {
+                    el.classList.remove('animate-glow');
+                });
+                
+                // Add glow animation to clicked element
+                this.classList.add('animate-glow');
+                
+                // Show image modal if available
+                if (countryInfo[countryName]) {
+                    showImageModal(countryInfo[countryName].image);
+                    speakInformation(countryName, countryInfo[countryName].description);
+                } else {
+                    speakInformation(countryName, `Information about ${countryName} is not available.`);
+                }
+            });
+        });
+
+        // Image modal functions
+        function showImageModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImage');
+            
+            img.src = imageSrc;
+            modal.style.display = 'flex';
+            
+            // Close modal when clicking outside or close button
+            modal.onclick = function(e) {
+                if (e.target === modal || e.target.className === 'close-btn') {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+
+        // Speech synthesis function
+        function speakInformation(country, text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Update status
+            document.getElementById('voiceStatus').textContent = `Speaking about ${country}...`;
+            
+            // Create speech utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            // Speak and update status when done
+            synth.speak(utterance);
+            
+            utterance.onend = function() {
+                document.getElementById('voiceStatus').textContent = `Finished speaking about ${country}. Click another country to hear more.`;
+            };
+        }
+
+        // Initial setup
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if speech synthesis is supported
+            if (!'speechSynthesis' in window) {
+                document.getElementById('voiceStatus').innerHTML = '<strong>Voice synthesis not supported in this browser.</strong>';
+            }
+        });
+    </script>
+</body>
+</html>
